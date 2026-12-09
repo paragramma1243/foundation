@@ -6492,28 +6492,13 @@ document.addEventListener(
    AUTH STATE
 ========================================================= */
 
-let authCheckRunning = false;
-
 db.auth.onAuthStateChange(
- async()=>{
-
-  if(authCheckRunning){
-   return;
-  }
-
-  authCheckRunning = true;
-
-  try{
-
-   await checkUser();
-
-  }finally{
-
-   authCheckRunning = false;
-
-  }
-
- });
+ ()=>{
+  setTimeout(()=>{
+   checkUser();
+  }, 0);
+ }
+);
 
 
 /* =========================================================
